@@ -36,8 +36,9 @@ if [ -f "$CRED_FILE" ]; then
   echo "==> credentials file already exists at $CRED_FILE -- keeping it"
 else
   echo "==> please enter your IITJ portal credentials"
-  read -rp "    Username (e.g. p23irm001): " USERNAME
-  read -rsp "    Password: " PASSWORD; echo
+  # </dev/tty ensures prompts work even when the script is piped via curl | bash
+  read -rp "    Username (e.g. p23irm001): " USERNAME </dev/tty
+  read -rsp "    Password: " PASSWORD </dev/tty; echo
   if [ -z "$USERNAME" ] || [ -z "$PASSWORD" ]; then
     echo "ERROR: username and password cannot be empty" >&2
     exit 1
